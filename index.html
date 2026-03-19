@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ExpenseXpert</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA7kb6rDNRFKoz90d7YSmYxTZsvxlqVUZ4",
+  authDomain: "expensexpert-2097b.firebaseapp.com",
+  projectId: "expensexpert-2097b",
+
+  appId: "1:198878624745:web:55353fe84ce1da8d20e978"
+
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.href = "login.html";
+    }
+});
+</script>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>💰 SmartTracker</h2>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('reports')">Reports</button>
+        <button onclick="showSection('profile')">Profile</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h1>Dashboard</h1>
+
+            <div class="card-row">
+                <div class="card">
+                    <h3>Total Spent</h3>
+                    <p id="totalSpent">₹0</p>
+                </div>
+                <div class="card-row">
+
+    <div class="card">
+        <h3>Online Remaining</h3>
+        <p id="onlineRemaining">₹0</p>
+        <div class="progress">
+            <div id="onlineBar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Cash Remaining</h3>
+        <p id="cashRemaining">₹0</p>
+        <div class="progress">
+            <div id="cashBar" class="progress-bar"></div>
+        </div>
+    </div>
+
+</div>
+
+               <div class="card">
+    <h3>Online Budget</h3>
+    <input type="number" id="onlineBudgetInput" placeholder="Enter Online Budget">
+    <button onclick="setOnlineBudget()">Save</button>
+</div>
+
+<div class="card">
+    <h3>Cash Budget</h3>
+    <input type="number" id="cashBudgetInput" placeholder="Enter Cash Budget">
+    <button onclick="setCashBudget()">Save</button>
+</div>
+
+                <div class="card">
+                    <h3>Remaining</h3>
+                    <p id="remaining">₹0</p>
+                    <div class="progress">
+                        <div id="budgetBar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Add Expense</h3>
+                <input type="text" id="desc" placeholder="Description">
+                <input type="number" id="amount" placeholder="Amount">
+                <select id="category">
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Shopping</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+                <select id="paymentMode">
+    <option>Online</option>
+    <option>Cash</option>
+</select>
+                <button onclick="addExpense()">Add Expense</button>
+            </div>
+
+            <div class="card">
+                <h3>Transactions</h3>
+                <ul id="transactionList"></ul>
+            </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="reports" class="section">
+            <h1>Reports</h1>
+            <div class="card">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="profile" class="section">
+            <h1>Profile</h1>
+            <div class="card">
+                <input type="text" id="username" placeholder="Enter your name">
+                <button onclick="saveUser()">Save Name</button>
+                <p>Welcome, <span id="displayUser">User</span></p>
+                <button onclick="resetAll()">Reset All Data</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
